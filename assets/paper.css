@@ -46,6 +46,7 @@ body { margin:0 }
 #ab-paper .langs a:hover{color:var(--burnt);text-decoration:underline;text-underline-offset:3px}
 #ab-paper .intro{padding:clamp(29px,4.3cqw,54px) var(--pad) clamp(27px,4.2cqw,52px);display:grid;grid-template-columns:1.13fr 1fr;gap:3.3cqw;align-items:center}
 #ab-paper .label{font:600 12px/1.48 var(--m);text-transform:uppercase;letter-spacing:.065em;color:var(--burnt)}
+#ab-paper .intro a.label{display:inline-flex;align-items:center;min-height:28px;letter-spacing:.045em}
 #ab-paper .intro h1{font:540 clamp(35px,5.25cqw,65px)/1.07 var(--s);letter-spacing:-.052em;margin-top:8px}
 #ab-paper .intro p{font-size:clamp(16px,1.72cqw,20px);line-height:1.48;color:var(--body);text-wrap:pretty}
 #ab-paper .squared{
@@ -78,6 +79,18 @@ body { margin:0 }
 #ab-paper .strip svg{width:100%;height:auto;overflow:visible}
 #ab-paper .strip text{font:600 14px var(--m);font-size:clamp(10px,27px - 2.65cqw,22px);fill:currentColor}
 #ab-paper .strip .lead{stroke:currentColor;fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+
+#ab-paper .gradient{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 6cqw;padding:22px var(--pad) 24px;border-top:1px solid var(--orange);background:var(--sheet)}
+#ab-paper .gradient h3{font:600 clamp(21px,2.1cqw,26px)/1.22 var(--s);letter-spacing:-.025em}
+#ab-paper .gradient p{font-size:clamp(15px,1.42cqw,17px);font-weight:400;line-height:1.5;color:var(--body);max-width:76ch;margin-top:6px}
+#ab-paper .gradient-links{border-left:1px solid var(--line);padding-left:3.3cqw;display:grid;align-content:center}
+#ab-paper .gradient-links a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;font:600 15px/1.35 var(--s);color:var(--burnt)}
+#ab-paper .gradient-links a+a{border-top:1px solid var(--line)}
+#ab-paper .gradient-links svg{width:14px;height:14px;flex:none}
+@container (max-width:709px){
+  #ab-paper .gradient{grid-template-columns:1fr;gap:9px;padding-block:22px 16px}
+  #ab-paper .gradient-links{border:0;padding:0}
+}
 #ab-paper .toolset{padding:clamp(27px,4cqw,44px) var(--pad);scroll-margin-top:10px}
 #ab-paper .tools-title{justify-content:space-between;align-items:baseline;gap:6px 18px;padding-bottom:15px;border-bottom:1px solid var(--ink)}
 #ab-paper .tools-title h2{font:550 clamp(25px,3.05cqw,37px)/1.16 var(--s);letter-spacing:-.038em}
