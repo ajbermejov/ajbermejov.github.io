@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://ajbermejov.github.io/sitemap.xml
