@@ -32,7 +32,6 @@ header{border-bottom:1px solid var(--rule)}
 .mark{gap:11px;color:var(--ink);font-weight:600;font-size:19px;letter-spacing:-.035em;white-space:nowrap}
 .mark svg,.angles button:hover,.credit:hover,.plain:hover,nav a:hover{color:var(--rust)}
 .mark:hover,nav a:hover{text-decoration:none}
-.p-index .mark{font:600 23px/1 var(--mono);letter-spacing:-.04em}
 nav{gap:clamp(16px,2.1vw,33px);font-size:15px}
 nav a{color:var(--ink);font-weight:480;padding:12px 0}
 nav a[aria-current]{color:var(--rust);box-shadow:inset 0 -2px;font-weight:600}
@@ -67,7 +66,6 @@ figcaption{color:var(--muted);gap:10px;min-height:48px;border-top:1px solid var(
 .angles button{width:39px;height:42px}
 .angles .i,.search .i{margin:0;width:18px;height:18px}
 .angles span{white-space:nowrap}
-.section,.outro,.band,.category,.cvhead{border-top:1px solid var(--ink)}
 .section,.band,.outro{padding:54px 0}
 #selected{padding-top:35px}
 .bar{gap:16px;flex-wrap:wrap;padding-bottom:24px}
@@ -102,7 +100,7 @@ circle{fill:var(--rust);stroke:var(--paper);stroke-width:2}
 .outro>div{max-width:710px}.outro p{max-width:65ch}
 .outro .button{flex-shrink:0}
 footer{padding:38px 0 22px;border-top:1px solid var(--rule);background:var(--soft);margin-top:62px}
-.p-index footer,.p-research footer,.p-contact footer,.p-software footer{margin-top:6px}
+.p-index footer,.p-research footer,.p-contact footer,.p-experience footer,.p-software footer{margin-top:6px}
 .bottom,.footline{gap:18px;flex-wrap:wrap}
 .bottom .links,.bottom p{font-size:15px}
 .footline{margin-top:32px;padding-top:15px;border-top:1px solid var(--rule);font-size:13px}
@@ -114,12 +112,10 @@ footer{padding:38px 0 22px;border-top:1px solid var(--rule);background:var(--sof
 .band p{max-width:63ch}
 .archive{grid-template-columns:159px 1fr auto}
 .archive:last-child{margin-bottom:48px}
-.cvhead{padding:32px 0 24px;margin-top:38px;font-size:32px}
 .entry{grid-template-columns:26% 1fr;align-items:start}
 .entry>div:first-child{color:var(--rust);font-size:15px}
 .entry h3{margin-bottom:7px}
 .entry p{max-width:74ch}
-.p-experience main{max-width:1040px}
 .search{border:1px solid var(--muted);max-width:730px;padding:4px 14px;gap:12px}
 .search input{min-width:0;flex:1;padding:10px 0}
 .search button{color:var(--rust);font-size:15px;font-weight:550;min-height:42px}
@@ -191,7 +187,6 @@ h3{font-size:19px}
 .entry{gap:8px}
 .head .mark{font-size:15px}
 .head .mark svg{width:32px}
-.p-index .head .mark{font-size:20px}
 .teaser{display:grid;gap:13px}
 .trace{padding:12px 10px 0}
 .filters button{font-size:14px;padding:6px 9px}
@@ -223,11 +218,9 @@ footer .links{gap:6px 18px}
 }
 @media(max-width:380px){
 .head .mark svg{display:none}
-.p-index .mark svg{display:block}
 .head .mark{max-width:63%}
 .plate figcaption{gap:2px}
 .angles button{width:30px}
-.hero h1{font-size:9.75vw}
 }
 @media print{
 :root{--paper:white;--ink:black;--copy:black;--rust:black;--muted:#222;--rule:#bbb;color-scheme:light}
@@ -235,10 +228,9 @@ header,footer,.skip,.menubtn,.angles,.leads,.links,.browser,.teaser,.outro,.labe
 body{border:0;font:10.5pt/1.35 Plex,sans-serif}
 .wrap{width:100%}
 .pagetop{padding:0 0 12pt}
-.p-experience .pagetop:before{content:'Alejandro Jesús Bermejo Valdés, MD';font-size:16pt;font-weight:600}
 .pagetop p,.entry p{font-size:10pt;margin-top:3pt}
 h1,.pagetop h1{font-size:15pt;margin:6pt 0}
-h2,.cvhead{font-size:12pt;padding:8pt 0 5pt;margin:5pt 0;break-after:avoid}
+h2{font-size:12pt;padding:8pt 0 5pt;margin:5pt 0;break-after:avoid}
 h3{font-size:11pt}
 .entry,.ref,.paper{padding:6pt 0;break-inside:avoid}
 .entry{grid-template-columns:27% 1fr;gap:12pt}
@@ -268,20 +260,6 @@ h3{font-size:11pt}
 
 /* Document links and comparisons */
 .orcid {display:flex; align-items:center; flex-wrap:wrap; gap:9px 22px}
-.orcid .cv-jump {display:inline-flex; align-items:center; flex-direction:row-reverse; gap:6px; color:var(--rust); font-weight:600; min-height:28px}
-.orcid .cv-jump .i {width:15px; height:15px; margin:0}
-.cv-files {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:25px 0; border-block:1px solid var(--ink)}
-.cv-file {display:flex; align-items:center; justify-content:space-between; gap:14px; padding-right:clamp(22px,3vw,40px)}
-.cv-file+.cv-file {border-left:1px solid var(--rule); padding:0 0 0 clamp(22px,3vw,40px)}
-.cv-info h2 {font-size:clamp(21px,1.9vw,25px); letter-spacing:-.02em}
-.cv-info h2 a {display:inline-flex; gap:11px; align-items:center; color:var(--ink); font-weight:550}
-.cv-info h2 a:hover {color:var(--rust)}
-.cv-info h2 .i {color:var(--rust); margin:0; width:24px; height:24px; stroke-width:1.35}
-.cv-info span {display:block; font-size:14px; color:var(--muted); margin:5px 0 0 35px}
-.get-cv {display:inline-flex; align-items:center; gap:4px; font-size:15px; font-weight:550; min-height:44px}
-.cv-actions {margin-top:17px}
-.cv-actions .print {font-weight:540; color:var(--rust); padding-block:4px}
-.cv-actions .print:hover {text-decoration:underline; text-underline-offset:.2em}
 .compare {margin-top:30px; border-collapse:collapse; width:100%; max-width:415px; text-align:right; font-size:15px; font-variant-numeric:tabular-nums}
 .compare th,.compare td {border-bottom:1px solid var(--rule); padding:8px 8px 8px 4px; font-weight:450}
 .compare th:first-child {text-align:left; padding-left:0}
@@ -298,38 +276,17 @@ h3{font-size:11pt}
 .footline>a {padding:4px 0}
 .p-index .orcid {margin-top:16px}
 #content:focus {outline:none}
-@media(min-width:811px) and (max-width:980px){
- .cv-info h2 {font-size:20px}
- .cv-info h2 .i {width:20px}
- .cv-info span {margin-left:31px}
- .cv-file {padding-right:17px;gap:8px}
- .cv-file+.cv-file {padding-left:17px}
-}
+
 @media(max-width:810px){
- .cv-files {grid-template-columns:1fr; padding:0}
- .cv-file,.cv-file+.cv-file {padding:18px 0; border-left:0}
- .cv-file+.cv-file {border-top:1px solid var(--rule)}
- .cv-info h2 {font-size:22px}
- .cv-actions {gap:5px 17px}
  .compare {max-width:none; margin:20px 0 8px}
  .footline {gap:8px 20px}
 }
 @media(max-width:480px){
- .cv-info h2 {font-size:19px}
- .cv-info h2 a {gap:7px}
- .cv-info h2 .i {width:20px; height:20px}
- .cv-info span {margin-left:27px; font-size:13px}
- .get-cv {font-size:14px; gap:0}
- .cv-file {gap:5px}
  .p-index .orcid {gap:6px 16px}
  .hero .orcid a {font-size:12px}
- .p-experience .cv-actions {font-size:15px}
 }
 @media(max-width:365px){
  .hero .orcid a {font-size:11px}
- .cv-info h2 {font-size:18px}
- .cv-info h2 .i {display:none}
- .cv-info span {margin-left:0}
  .hero .links {gap:7px 12px}
  .hero .action,.hero .button {font-size:14px}
  .hero .button {gap:4px;padding-inline:10px}
@@ -337,14 +294,7 @@ h3{font-size:11pt}
  .footline {display:grid}
 }
 @media print{
- .cv-files,.result-bar,.cv-actions,.orcid .cv-jump {display:none}
- .p-experience .pagetop {padding-bottom:3pt}
- .p-experience .pagetop h1 {margin:3pt 0}
- .p-experience .pagetop p,.p-experience .entry p {max-width:none; font-size:9.5pt; line-height:1.26; margin-top:2pt}
- .p-experience .entry {padding:4pt 0; grid-template-columns:23.5% 1fr; gap:9pt}
- .p-experience .entry h3 {line-height:1.14; font-size:10.5pt}
- .p-experience .cvhead {break-after:avoid; padding:5pt 0 4pt; margin-top:4pt}
- .p-experience main>p {font-size:9.5pt; line-height:1.26}
+ .result-bar {display:none}
  .entry>div:first-child {font:9pt/1.26 Plex,sans-serif}
  @page {size:A4; margin:13mm 14mm}
 }
@@ -362,8 +312,8 @@ h3{font-size:11pt}
 @media screen {
  body,button,summary {overflow-wrap:anywhere}
  p,h1,h2,h3,.label {hyphens:manual}
- .head,nav,.angles,.leads,.cv-file,figcaption {flex-wrap:wrap}
- .head>*,.bar>*,.paper>*,.ref>*,.links>*,.links,.cv-info,.bottom>*,.angles,.tracebar>*,.outro>*,nav a {min-width:0}
+ .head,nav,.angles,.leads,figcaption {flex-wrap:wrap}
+ .head>*,.bar>*,.paper>*,.ref>*,.links>*,.links,.bottom>*,.angles,.tracebar>*,.outro>*,nav a {min-width:0}
  .mark {white-space:normal}
  .angles {flex-shrink:1}
  .angles button,.leads button {min-height:44px;min-width:38px}
@@ -382,7 +332,6 @@ h3{font-size:11pt}
  .filters button[aria-pressed=true],.leads button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.18em}
  .filters button:focus-visible,.leads button:focus-visible,.angles button:focus-visible {outline-offset:2px}
  .links a:not(.button),.before a,.footline a,.result-bar a,.category .bar a,.credit,.orcid a {display:inline-block;min-height:28px;padding-block:5px}
- .orcid .cv-jump {display:inline-flex}
  .paperlink {text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px;text-underline-offset:.19em}
  .paperlink:hover,.paperlink:focus {text-decoration-color:currentColor}
  .ref h3,.paper h3 {line-height:1.36}
@@ -407,12 +356,11 @@ h3{font-size:11pt}
  .lead-table th {font-size:14px}
  .lead-table tbody td:nth-child(3){font-weight:600;color:var(--rust)}
  .label {min-width:0}
- .label,.tracebar,.get-cv,.cv-info h2,.button {overflow-wrap:anywhere}
+ .label,.tracebar,.button {overflow-wrap:anywhere}
  .search button,.filters button,.menubtn {min-height:44px}
  .search:focus-within {border-color:var(--rust)}
  .lead-table .table-wrap:focus-visible {outline-offset:-2px}
- .get-cv,.cv-file,.cv-info,.button,.cv-info h2 a,.outro .button {max-width:100%}
- .p-index .hero h1,.orcid,.mark,.plot {hyphens:none}
+ .button,.outro .button {max-width:100%}
  .leads button,.angles button {height:auto}
  .leads button {padding:3px 4px}
 }
@@ -454,3 +402,24 @@ h3{font-size:11pt}
  .paperlink {text-decoration-color:LinkText}
 }
 @media print{.lead-table,.skip-results{display:none}}
+
+/* The bibliography can be filtered by topic and publication type at once. */
+.queries {display:grid;grid-template-columns:minmax(0, 730px) minmax(255px,1fr);gap:12px}
+.queries #topic {font:inherit;background-color:var(--paper);color:var(--ink);border:1px solid var(--muted);padding:8px 14px;min-width:0;max-width:100%;min-height:48px}
+.queries .search {min-width:0}
+.queries .search input {min-width:0}
+.queries .search .i {margin:0}
+@media screen and (max-width:810px) {
+  .queries {grid-template-columns:minmax(0,1fr)}
+}
+@media screen {
+  .p-index .hero h1 {font-size:clamp(39px,4.62vw,62px);line-height:1.04}
+  .p-index .hero .bio {max-width:100%}
+  .p-experience .outro {border-top:1px solid var(--rule)}
+}
+@media screen and (max-width:810px) {
+  .p-index .hero h1 {font-size:clamp(28px,9.3vw,55px)}
+}
+@media print {
+ .p-index .hero h1 {font-size:19pt}
+}

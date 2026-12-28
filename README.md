@@ -1,7 +1,7 @@
-# [Alejandro Bermejo](https://ajbermejov.github.io/)
+# [Computational electrocardiology](https://ajbermejov.github.io/)
 
-- [Research in computational electrocardiology and mathematics](https://ajbermejov.github.io/research.html)
+- [3D ECG reconstruction and cardiac modeling](https://ajbermejov.github.io/research.html)
 - [Publications, data, and code](https://ajbermejov.github.io/publications.html)
-- [MULE-M and other software](https://ajbermejov.github.io/software.html)
-- [Academic and professional CVs](https://ajbermejov.github.io/experience.html#cv)
-- [Scientific and professional inquiries](https://ajbermejov.github.io/contact.html)
+- [MULE-M and 12-lead ECG simulation](https://ajbermejov.github.io/software.html)
+- [Research methods and replication protocols](https://ajbermejov.github.io/experience.html)
+- [Research collaborations](https://ajbermejov.github.io/contact.html#replication)

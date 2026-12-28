@@ -36,8 +36,7 @@ function dismiss(event) {
 document.addEventListener('click', dismiss);
 document.addEventListener('focusin', dismiss);
 
-// Keep ordinary links for opening the PDFs. For file: pages, use a local
-// Blob for the separate download action so no web server is required.
+// Allow the bibliography to download when the site is opened offline.
 function prepareDownloads(files) {
   for (const link of many('a[download]')) {
     if (!Object.hasOwn(files, link.download)) continue;
@@ -47,15 +46,8 @@ function prepareDownloads(files) {
 }
 if (location.protocol === 'file:' && one('a[download]')) {
   const script = document.createElement('script');
-  const section = document.body.classList.contains('p-experience') ? 'experience' : 'publications';
-  script.src = new URL(section + '-files.js', document.currentScript.src).href;
+  script.src = new URL('publications-files.js', document.currentScript.src).href;
   document.head.append(script);
-}
-
-const printButton = one('.print');
-if (printButton) {
-  printButton.hidden = false;
-  printButton.addEventListener('click', () => window.print());
 }
 
 for (const plate of many('.plate')) {
@@ -111,6 +103,7 @@ const browser = one('.browser');
 let restore = () => {};
 if (browser) {
   const input = one('input', browser);
+  const topic = one('#topic', browser);
   const filters = many('[data-kind]', browser);
   const jump = one('.skip-results', browser);
   const sections = many('.category');
@@ -122,6 +115,9 @@ if (browser) {
     const earlier = many('.before', r).map(el => el.id + ' ' + el.textContent).join(' ');
     return {r, main:norm(main), kind:r.parentElement.id, versions:one('details', r), text:norm(main + ' ' + earlier)};
   });
+  if (Array.from(topic.options).some(o => o.value === options.get('topic'))) {
+    topic.value = options.get('topic');
+  }
   let kind = filters.some(f => f.dataset.kind === options.get('type')) ? options.get('type') : 'all';
   input.value = options.get('q') || '';
   function apply() {
@@ -130,7 +126,8 @@ if (browser) {
     for (const filter of filters) filter.setAttribute('aria-pressed', String(kind === filter.dataset.kind));
     let n = 0;
     for (const item of refs) {
-      const match = (kind === 'all' || kind === item.kind) && terms.every(t => item.text.includes(t));
+      const onTopic = topic.value === 'all' || item.r.dataset.topics.split(' ').includes(topic.value);
+      const match = onTopic && (kind === 'all' || kind === item.kind) && terms.every(t => item.text.includes(t));
       item.r.hidden = !match;
       if (match) n++;
       if (item.versions) item.versions.open = match && query !== '' && !terms.every(t => item.main.includes(t));
@@ -143,11 +140,12 @@ if (browser) {
       n + ' of ' + refs.length + ' records' :
       'No matches. Try another term or reset the filters.';
   }
-  function reset() { kind = 'all'; input.value = ''; apply(); }
+  function reset() { kind = 'all'; topic.value = 'all'; input.value = ''; apply(); }
   for (const filter of filters) filter.addEventListener('click', () => {
     kind = filter.dataset.kind;
     apply();
   });
+  topic.addEventListener('change', apply);
   input.addEventListener('input', apply);
   input.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.isComposing && !jump.hidden) {
