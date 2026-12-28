@@ -1,0 +1,176 @@
+/* Reading edition for the two-lead ECG study. */
+:root{color-scheme:only light;--roman:LMRoman,"Times New Roman",serif;--title:LMTitle,var(--roman);scroll-padding-top:1.5rem}
+*{box-sizing:border-box}
+[hidden],.marks,.round,.square{display:none!important}
+body{margin:0;background:#fff;color:#000;font:normal 19px/1.49 var(--roman);font-synthesis:none;overflow-wrap:break-word}
+h1,h2,h3,p,figure,fieldset,ol{margin:0}
+h1,h2,h3{line-height:1.23;text-wrap:balance}
+h1{font:400 clamp(30px,4vw,41px)/1.16 var(--title);margin:0 0 1.65rem;text-align:center}
+h2{font-size:1.17em;font-weight:700;margin-bottom:.6em}
+h3{font-size:1em;font-weight:400;text-align:center}
+p{text-wrap:pretty}
+p+p{text-indent:1.4em}
+sup{vertical-align:baseline;position:relative;top:-.48em;font-size:.73em;line-height:0}
+sup a{padding:.15em}
+a,summary{color:inherit;text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.14em;text-decoration-skip-ink:auto}
+a:visited{color:inherit}
+a:hover,summary:hover{text-decoration-thickness:.11em}
+button,input{color:inherit;font:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#content:focus{outline:none}
+.sr,.skip:not(:focus){position:absolute;overflow:hidden;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px}
+.skip:focus{display:inline-block;padding:8px}
+.wrap{width:min(92%,880px);margin:0 auto}
+.head,nav,.bottom,.links,.footline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+.head{border-bottom:1px solid;min-height:60px;padding:13px 0 9px;gap:4px 16px}
+.mark{font-style:italic;font-size:19px}
+nav{gap:4px clamp(15px,2.1vw,25px)}
+nav,.menubtn{font-size:16px}
+nav a,.mark{text-decoration:none;padding:4px 0}
+nav a[aria-current],nav a:hover,.mark:hover{text-decoration:underline;text-underline-offset:4px}
+.i{height:.92em;width:.92em;margin-left:.32em;vertical-align:-.09em}
+.manuscript{max-width:760px;margin:0 auto;padding:44px 0 0}
+.study,.references{margin-top:1.85em}
+.commentary,.replicate{margin-top:1.25em}
+.replicate{padding-top:.95em}
+.replicate:before{content:"";display:block;width:4em;border-top:1px solid;margin-bottom:.95em}
+.references ol{font-size:16px;line-height:1.45;list-style-type:decimal;padding-left:1.7em}
+.references li{padding-left:.2em;margin-bottom:.58em}
+.references li:target{outline:1px solid;outline-offset:4px}
+footer .wrap{margin:3.1em auto 0;padding:16px 0 30px;border-top:1px solid;font-size:15px}
+.bottom,.footline{gap:8px 18px}
+.bottom strong{font-weight:400;font-style:italic}
+.links{gap:6px 16px}
+.footline{margin-top:12px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* The figure uses one horizontal scale for all six boundaries. */
+#timing-figure{margin-top:1.25em}
+.figure-head,#mode,#mode label{display:flex;align-items:center}
+.figure-head{justify-content:space-between;flex-wrap:wrap;gap:0 12px}
+.figure-head h2{margin-bottom:0}
+#mode{font-size:16px;line-height:1;gap:19px;padding:0;border:0;min-width:0}
+#mode label{gap:7px;min-height:42px;cursor:pointer}
+#mode input{width:15px;height:15px;margin:0;accent-color:#000}
+.boxplot{display:grid;grid-template-columns:104px minmax(0,1fr) 82px;grid-template-rows:40px repeat(6,37px) 34px;align-items:center;font-size:17px;font-variant-numeric:tabular-nums;line-height:1.2}
+.column,.xlabel{font-style:italic;font-size:16px}
+.xlabel{text-align:center}
+.unit,.mae{text-align:right}
+.boundary{grid-column:1}
+.mae{grid-column:3}
+.plotarea{position:relative;grid-column:2;grid-row:2/8;align-self:stretch}
+.box{width:100%;height:100%;display:block;overflow:visible}
+.scale{position:absolute;top:calc(100% + 6px);left:2.857143%;width:94.285714%;font-size:15px;line-height:1.45;display:flex;justify-content:space-between}
+.scale>span{display:flex;justify-content:center;width:0;white-space:nowrap}
+.box path,.box rect{fill:none;stroke:currentColor;stroke-width:1.25;vector-effect:non-scaling-stroke}
+.box .origin,.intervals .zero{stroke-dasharray:3 4;stroke-width:1}
+.box .axis,.box .tick{stroke-width:1}
+.box rect{fill:#fff}
+.box .pair-off rect{fill:#000}
+.box .median{stroke-width:2.3}
+.box .pair-off .median{stroke:#fff}
+.boxplot:not([hidden])+.boxplot{margin-top:22px}
+figcaption{font-size:16px;line-height:1.43;margin-top:8px;text-wrap:pretty}
+details{margin-top:.25em;font-size:17px}
+summary{padding:6px 0;cursor:pointer;width:fit-content;max-width:100%}
+summary::marker{font-size:.77em}
+details p{margin-top:5px}
+
+/* Paired differences and tabular data. */
+.study figure{margin:1.15em auto 0}
+.estimate{max-width:605px}
+.estimate h3{margin-bottom:.4em;font-style:italic}
+.intervals{display:block;width:100%;height:auto;overflow:visible}
+.intervals text{font:15px var(--roman);fill:currentColor}
+.intervals path{stroke:currentColor;fill:none;stroke-width:1}
+.intervals .grid{stroke-width:.7}
+.intervals .ci{stroke-width:1.5}
+.intervals circle,.intervals .pooled{fill:currentColor}
+.intervals circle{stroke:#fff;stroke-width:1.6}
+.intervals .lead-name{font-style:italic}
+.data{width:100%;border-collapse:collapse;font:17px/1.35 var(--roman);font-variant-numeric:tabular-nums;border-block:1.5px solid}
+.data caption{text-align:center;font-size:17px;line-height:1.35;margin:0 0 .45em}
+.data td,.data th{text-align:right;padding:.38em .5em;font-weight:400;vertical-align:middle}
+.data tr>:first-child{text-align:left}
+.data thead{border-bottom:1px solid}
+.data thead th{font-style:italic}
+.percentiles{margin-top:1em}
+.dice{max-width:535px;margin:1.2em auto}
+.dice table tbody tr:last-child>*{border-top:1px solid}
+#filtering figure{max-width:605px}
+@media(min-width:570px){
+ .estimate .accessible-data{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:980px){
+ .head{padding:5px 0;min-height:54px}
+ .menubtn{min-height:44px}
+ nav{order:4;flex-basis:100%}
+ nav a{padding:10px 0}
+}
+@media(max-width:740px){
+ .wrap{width:92%}
+ .manuscript{padding:32px 0 0}
+ body{font-size:18px}
+ .boxplot{grid-template-columns:90px minmax(0,1fr) 77px;font-size:16px}
+ .scale{font-size:14px}
+ .column,.xlabel{font-size:15px}
+ .data{font-size:16px}
+ .data td,.data th{padding:.39em .29em}
+ .data tr>:first-child{padding-left:0}
+ .data tr>:last-child{padding-right:0}
+}
+@media(max-width:569px){
+ .wrap{width:90%}
+ .head{min-height:50px;padding:3px 0}
+ .mark{font-size:17px}
+ nav{display:grid;grid-template-columns:1fr 1fr}
+ h1{font-size:30px;margin-bottom:1.2rem}
+ h2{font-size:1.13em}
+ .manuscript{padding-top:29px}
+ .boxplot{grid-template-columns:78px minmax(0,1fr) 63px;grid-template-rows:40px repeat(6,35px) 30px;font-size:14px}
+ .column,.xlabel{font-size:13px}
+ .scale{font-size:13px}
+ .scale .less span{display:none}
+ #mode{font-size:15px;gap:13px}
+ #mode label{min-height:44px;gap:5px}
+ #mode input{width:14px;height:14px}
+ figcaption,.references ol,.data caption{font-size:15px}
+ details,.data{font-size:16px}
+ .percentiles{font-size:14px}
+ .percentiles td,.percentiles th{padding:.5em .1em}
+ .percentiles th[scope="row"]{width:5ch}
+ .intervals,.estimate figcaption strong{display:none}
+ .estimate h3{margin-bottom:.7em}
+ .bottom,.links,.footline{justify-content:flex-start;gap:12px}
+}
+@media(max-width:380px){
+ .boxplot{grid-template-columns:69px minmax(0,1fr) 57px;font-size:13px}
+ .column,.xlabel,.scale{font-size:12px}
+ .xlabel{padding-inline:6px;text-wrap:balance}
+ .figure-head h2{font-size:18px}
+ .figure-head{gap:0 6px}
+ #mode{font-size:14px;gap:9px}
+ .data{font-size:14px}
+ .percentiles{font-size:12px}
+}
+@media(forced-colors:active){
+ .box rect{fill:Canvas!important;stroke:CanvasText}
+ .box .median,.box .pair-off .median{stroke:CanvasText}
+ .intervals circle,.intervals .pooled{fill:CanvasText}
+}
+@media print{
+ header,footer,.skip,#mode,summary{display:none!important}
+ .wrap{width:100%}
+ .manuscript{padding:0}
+ body{font-size:11pt}
+ h1{font-size:19pt}
+ h2,h3{break-after:avoid}
+ figure,.data{break-inside:avoid}
+ figcaption,.references ol,.data,.data caption{font-size:10pt}
+ .intervals{display:block;max-width:12cm;margin:auto}
+ .estimate figcaption strong{display:inline}
+ .estimate .accessible-data{display:none}
+ a{text-decoration:none}
+}

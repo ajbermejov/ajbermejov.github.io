@@ -1,0 +1,8 @@
+Latin Modern 2.005 by B. Jackowski and J. M. Nowacki
+Copyright 2003–2021 by B. Jackowski and J. M. Nowacki on behalf of TeX Users Groups.
+
+This directory contains four unmodified OpenType files from the Latin Modern
+distribution in TeX Live 2025, selected for this page. Other fonts in the
+original distribution are omitted. See the accompanying GUST Font License,
+LPPL 1.3c, README and manifest. The complete original distribution is
+available from https://ctan.org/pkg/lm and https://www.gust.org.pl/projects/e-foundry/latin-modern/.

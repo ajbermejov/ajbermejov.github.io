@@ -1,125 +1,113 @@
-/* Forward ECG modeling */
-.p-forward-ecg-modeling{--teal:#086760}
-@media(prefers-color-scheme:dark){.p-forward-ecg-modeling{--teal:#7bd2c8}}
-.forward-grid{display:grid;grid-template-columns:42% 52%;gap:6%;align-items:start}
-.forward-grid>*{min-width:0}
-.opening{padding:53px 0}
-.problem h1{font-size:clamp(35px,4.14vw,54px);line-height:1.04;letter-spacing:-.048em;text-wrap:balance;margin:0 0 23px}
-.forward-grid p{font-size:clamp(17px,1.42vw,18px);line-height:1.55;max-width:57ch}
-.forward-grid p+p{margin-top:14px}
-.problem .identity{font:500 24px/1.3 var(--mono);letter-spacing:-.03em;color:var(--ink);margin:18px 0}
-.forward-grid details{margin-top:14px}
-.forward-grid details+details{margin-top:1px}
-.forward-grid details p{font-size:16px;margin:6px 0 12px}
-.forward-grid summary{color:var(--rust);font-size:16px;font-weight:550;padding:6px 0}
-.limb{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
-.limb div{display:flex;gap:8px;align-items:baseline;color:var(--ink);font:14px/1.8 var(--mono);border-bottom:1px solid var(--rule)}
-.limb dt{width:3ch;color:var(--teal);font-weight:600}
-.limb dd{margin:0}
-.chapter-nav{margin-top:24px}
-.chapter-nav a{color:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid var(--rule)}
-.chapter-nav a:last-child{border-bottom:1px solid var(--rule)}
-.chapter-nav a:hover,.chapter-nav svg{color:var(--rust)}
-.segment,.proposal{border-top:1px solid var(--rule);padding:51px 0}
-.segment h2,.proposal h2{font-size:clamp(29px,2.52vw,36px);text-wrap:balance;margin-bottom:19px}
-.forward-grid .links{margin-top:18px}
-.forward-grid details .equation{font:20px/1.6 Georgia,serif;color:var(--ink)}
-.instrument-title,.track,.numbers{display:flex;justify-content:space-between;align-items:center;column-gap:12px}
-.instrument-title{flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:0 0 12px}
-.instrument-title strong{font-weight:580;font-size:18px}
-.instrument-title span,.track span,.numbers dd{font:14px/1.6 var(--mono)}
-.instrument-title span{color:var(--muted);font-size:13px}
-.study-plot{width:100%;height:auto;display:block;margin:16px auto 8px;overflow:visible}
-.study-plot .tick,.study-plot .crossing{fill:var(--muted);font:14px var(--mono)}
-.study-plot .axis,.zone-k,.zone-g{font:550 16px Plex,Arial,sans-serif;fill:var(--ink)}
-.study-plot .guide{stroke:var(--grid);stroke-width:1}
-.study-plot .zero{stroke:var(--muted);stroke-width:1.15}
-.study-plot .cursor{stroke:var(--ink);stroke-width:1.35;stroke-dasharray:3 4;fill:none}
-.study-plot .threshold{stroke:var(--muted);stroke-dasharray:3 4}
-.study-plot .tie{stroke:var(--ink);stroke-width:2;fill:var(--paper)}
-.arm{color:var(--teal)}
-.leg{color:var(--rust)}
-.bipolar{color:var(--ink)}
-.study-plot .zone-g{fill:var(--rust)}
-.study-plot .zone-k{fill:var(--teal)}
-.study-plot polyline{stroke:currentColor;stroke-width:2.55;stroke-linecap:round;fill:none}
-#electrodes .study-plot .arm{stroke-dasharray:6 4}
-.study-plot circle:not(.tie){fill:currentColor;stroke:var(--paper);stroke-width:2;stroke-dasharray:none!important}
-#ranking .study-plot polyline{stroke-width:3.1}
-.track{gap:15px;min-height:44px}
-.track label,.track span{white-space:nowrap;font-weight:580}
-.track input{height:41px;flex:1;min-width:0;cursor:pointer;margin:0;accent-color:var(--rust)}
-.track span{text-align:right;min-width:6.5ch}
-.numbers{margin:6px 0 0;padding:13px 0;gap:4px;border-top:1px solid var(--rule)}
-.numbers div{min-width:0}
-.numbers div:nth-child(2){text-align:center}
-.numbers div:last-child{text-align:right}
-.numbers dt{font-size:15px;font-weight:550;margin-bottom:2px}
-.numbers dd{font-size:clamp(13px,1.25vw,16px);font-weight:600;margin:0;white-space:nowrap}
-#volts dt::before{content:'';display:inline-block;width:21px;border-top:2px solid currentColor;vertical-align:middle;margin:0 8px 3px 0}
-#volts .arm dt::before{border-style:dashed none none}
-.instruments figcaption{display:block;font:15px/1.45 Plex,Arial,sans-serif;padding-top:12px;text-wrap:pretty;min-height:0}
-.loo{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;text-align:right;font-size:16px}
-.loo caption{font-size:18px;text-align:left;font-weight:550;padding-bottom:11px;border-bottom:1px solid var(--rule)}
-.loo th{font-weight:500}
-.loo th:first-child{text-align:left}
-.loo th,.loo td{padding:7px 0;border-bottom:1px solid var(--rule)}
-.loo thead th{color:var(--muted);font-size:15px}
-.loo td{font:15px var(--mono)}
-.loo tbody tr:first-child>*{font-weight:600;color:var(--ink);background:var(--soft)}
-.forward-grid p.note{font-size:15px;color:var(--muted);margin:11px 0 0;max-width:70ch}
-.data-sources ul{list-style:none;padding:0;margin:0}
-.data-sources li{border-top:1px solid var(--rule);display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:baseline;padding:16px 0}
-.data-sources li span{color:var(--muted);text-align:right;font-size:15px}
-@media(max-width:980px){
- .forward-grid{grid-template-columns:43% 53%;gap:4%}
- .study-plot .tick,.study-plot .crossing{font-size:16px}
- .study-plot .axis,.zone-g,.zone-k{font-size:18px}
- .numbers dd{font-size:13px}
- .limb{grid-template-columns:1fr}
- .opening,.segment,.proposal{padding:36px 0}
+/* Forward ECG modeling and comparison of cardiac models. */
+.p-forward-ecg-modeling .segment{margin-top:1.85em}
+.p-forward-ecg-modeling :is(.identity,.equation){
+  margin:.6em auto;text-indent:0;text-align:center;font-size:1.14em
 }
-@media(max-width:810px){
- .forward-grid{grid-template-columns:1fr;gap:30px}
- .problem h1{font-size:clamp(28px,9vw,54px);margin-bottom:19px}
- .forward-grid p{max-width:64ch}
- .numbers dd{font-size:clamp(13px,3.2vw,16px)}
- .chapter-nav{margin-top:17px}
- .segment,.proposal,.opening{padding:32px 0}
- .data-sources li{grid-template-columns:1fr;gap:4px}
- .data-sources li span{text-align:left}
- .study-plot{max-width:570px}
+.p-forward-ecg-modeling .equation+p{text-indent:0}
+.p-forward-ecg-modeling .limb{
+  max-width:540px;margin:.7em auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  border-block:1.5px solid;column-gap:2em;padding:.35em 0;break-inside:avoid
 }
-@media(max-width:540px){
- .instrument-title strong{font-size:16px}
- .instrument-title span{font-size:12px}
- .instrument-title{gap:3px 8px}
- .study-plot .tick,.study-plot .crossing{font-size:19px}
- .study-plot .axis,.zone-g,.zone-k{font-size:20px}
- .study-plot polyline{stroke-width:3}
- .track{gap:8px;font-size:15px}
- .track span{font-size:13px}
- .numbers dt,.instruments figcaption,.forward-grid p.note{font-size:14px}
- .numbers dd{font-size:clamp(11px,3.22vw,15px)}
- .numbers div{max-width:33.3%}
- .loo td{font-size:14px}
- .forward-grid details .equation{font-size:17px}
- .chapter-nav a{font-size:16px}
+.p-forward-ecg-modeling .limb div{display:flex;align-items:baseline;gap:12px;padding:.3em .45em}
+.p-forward-ecg-modeling .limb dt{min-width:2.4em;font-style:italic}
+.p-forward-ecg-modeling .limb dd{margin:0}
+.p-forward-ecg-modeling :is(.chapter-nav,.forward-grid .links){
+  display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:baseline;
+  gap:4px 1.25em;margin-top:.5em;font-size:16px
+}
+.p-forward-ecg-modeling .chapter-nav a{padding:4px 0}
+.p-forward-ecg-modeling .instruments{max-width:605px;margin:1.4em auto 0}
+.p-forward-ecg-modeling :is(.instrument-title,.track,.numbers){
+  display:flex;justify-content:space-between;align-items:center;font-size:17px;
+  gap:4px 12px;font-variant-numeric:tabular-nums
+}
+.p-forward-ecg-modeling .instrument-title{flex-wrap:wrap;align-items:baseline}
+.p-forward-ecg-modeling .instrument-title strong{font-size:1.22em}
+.p-forward-ecg-modeling .instrument-title span{font-style:italic}
+.p-forward-ecg-modeling .study-plot{
+  width:100%;height:auto;display:block;margin:1em auto .4em;overflow:visible
+}
+.p-forward-ecg-modeling .study-plot text{fill:currentColor;font:15px var(--roman)}
+.p-forward-ecg-modeling .study-plot .axis{font-size:16px;font-style:italic}
+.p-forward-ecg-modeling .study-plot :is(.crossing,.zone-g,.zone-k){
+  paint-order:stroke;stroke-width:6;stroke:#fff;stroke-linejoin:round
+}
+.p-forward-ecg-modeling .study-plot .guide{
+  stroke:currentColor;stroke-width:.7;stroke-dasharray:.75 4
+}
+.p-forward-ecg-modeling .study-plot .zero{stroke:currentColor;stroke-width:.85}
+.p-forward-ecg-modeling .study-plot .cursor{stroke:currentColor;stroke-width:1.25;stroke-dasharray:3 4;fill:none}
+.p-forward-ecg-modeling .study-plot .threshold{
+  stroke:currentColor;stroke-width:1.1;stroke-dasharray:1.25 3
+}
+.p-forward-ecg-modeling .study-plot polyline{
+  stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none
+}
+.p-forward-ecg-modeling #electrodes polyline.arm{stroke-dasharray:6 5}
+.p-forward-ecg-modeling .study-plot circle{fill:currentColor;stroke:#fff;stroke-width:1.5}
+.p-forward-ecg-modeling .study-plot :is(circle.arm,circle.tie){fill:#fff;stroke:currentColor;stroke-width:1.8}
+.p-forward-ecg-modeling .track input{
+  flex:1;min-width:0;height:44px;margin:0;accent-color:currentColor
+}
+.p-forward-ecg-modeling .track :is(label,span){white-space:nowrap}
+.p-forward-ecg-modeling .track span{min-width:3.5em;text-align:right}
+.p-forward-ecg-modeling .numbers{margin:.4em 0 .6em;gap:.3em}
+.p-forward-ecg-modeling .numbers div{min-width:0}
+.p-forward-ecg-modeling .numbers div:nth-child(2){text-align:center}
+.p-forward-ecg-modeling .numbers div:last-child{text-align:right}
+.p-forward-ecg-modeling .numbers dt{font-style:italic}
+.p-forward-ecg-modeling .numbers dd{margin:0;white-space:nowrap}
+.p-forward-ecg-modeling #volts dt:before{
+  content:"";display:inline-block;width:25px;border-top:2px solid currentColor;
+  vertical-align:middle;margin:0 .45em .2em 0
+}
+.p-forward-ecg-modeling #volts .arm dt:before{border-top-style:dashed}
+.p-forward-ecg-modeling .loo{
+  width:100%;max-width:530px;margin:1.25em auto 0;font:17px/1.35 var(--roman);
+  border-collapse:collapse;border-block:1.5px solid;font-variant-numeric:tabular-nums;break-inside:avoid
+}
+.p-forward-ecg-modeling .loo caption{margin-bottom:.45em;text-align:center}
+.p-forward-ecg-modeling .loo thead{border-bottom:1px solid}
+.p-forward-ecg-modeling .loo :is(th,td){text-align:right;padding:.38em .5em;font-weight:400}
+.p-forward-ecg-modeling .loo thead th{font-style:italic}
+.p-forward-ecg-modeling .loo tr>:first-child{text-align:left}
+.p-forward-ecg-modeling .loo tbody tr:first-child{border-bottom:1px solid}
+.p-forward-ecg-modeling .segment .note{max-width:530px;margin:.45em auto 0;font-size:16px;line-height:1.43;break-before:avoid}
+.p-forward-ecg-modeling .data-sources ul{margin:0;padding-left:1.7em;font-size:16px;line-height:1.45}
+.p-forward-ecg-modeling .data-sources li{margin-bottom:.75em;padding-left:.2em;break-inside:avoid;text-wrap:pretty}
+.p-forward-ecg-modeling .data-sources li span{display:block}
+
+@media(max-width:640px){
+  .p-forward-ecg-modeling .study-plot text{font-size:17px}
+  .p-forward-ecg-modeling .study-plot .axis{font-size:18px}
+  .p-forward-ecg-modeling :is(.instrument-title,.track,.numbers,.loo){font-size:16px}
+  .p-forward-ecg-modeling .chapter-nav{flex-direction:column;align-items:flex-start;row-gap:0}
+  .p-forward-ecg-modeling .limb{column-gap:1em}
+  .p-forward-ecg-modeling .limb div{padding:.3em 0;gap:5px}
+}
+@media(max-width:500px){
+  .p-forward-ecg-modeling .study-plot text,.p-forward-ecg-modeling .study-plot .axis{font-size:20px}
+  .p-forward-ecg-modeling .study-plot polyline{stroke-width:2.7}
+  .p-forward-ecg-modeling .study-plot .guide{stroke-width:1}
+  .p-forward-ecg-modeling .track{gap:9px}
+  .p-forward-ecg-modeling :is(.segment .note,.data-sources ul,.instrument-title){font-size:15px}
+  .p-forward-ecg-modeling .loo :is(th,td){padding:.38em .22em}
+  .p-forward-ecg-modeling #volts dt:before{width:17px;margin-right:.35em}
+  .p-forward-ecg-modeling .equation{font-size:1em}
+  .p-forward-ecg-modeling .limb{max-width:270px;grid-template-columns:1fr}
+  .p-forward-ecg-modeling .limb div{justify-content:space-between}
 }
 @media(max-width:380px){
- .numbers dd{white-space:normal;line-height:1.45}
- .instrument-title{align-items:baseline}
- #volts dt::before{width:13px;margin-right:4px}
+  .p-forward-ecg-modeling .study-plot text{font-size:21px}
+  .p-forward-ecg-modeling .numbers,.p-forward-ecg-modeling .loo{font-size:14px}
+}
+@media(forced-colors:active){
+  .p-forward-ecg-modeling .study-plot :is(.zone-g,.zone-k,.crossing){stroke:Canvas}
+  .p-forward-ecg-modeling .study-plot circle{fill:CanvasText;stroke:Canvas}
+  .p-forward-ecg-modeling .study-plot :is(circle.arm,circle.tie){fill:Canvas;stroke:CanvasText}
 }
 @media print{
- .opening,.segment{padding:14pt 0}
- .problem h1{font-size:19pt}
- .forward-grid{display:block}
- .segment h2{font-size:15pt}
- .forward-grid p,.loo,.loo td,.loo th,.numbers dd,.numbers dt,.instruments figcaption{font-size:10pt}
- .study-plot{max-width:290pt}
- .instruments{max-width:340pt;margin:12pt auto;break-inside:avoid}
- .track input,.chapter-nav{display:none}
- .track{min-height:20pt}
- .segment,.loo{break-inside:avoid}
+  .p-forward-ecg-modeling :is(.chapter-nav,.track input){display:none}
+  .p-forward-ecg-modeling .instruments{max-width:335pt}
+  .p-forward-ecg-modeling :is(.numbers,.track,.instrument-title,.loo,.segment .note,.data-sources ul){font-size:10pt}
 }

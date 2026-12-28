@@ -1,120 +1,107 @@
-/* Signal geometry and study tables */
-.geometry-intro,.study{display:grid;align-items:start;gap:6%}
-.geometry-intro{grid-template-columns:42% 52%;padding:56px 0 62px}
-.geometry-intro>*,.study>*,.plots>*{min-width:0}
-.overview h1{font-size:clamp(35px,4.13vw,54px);line-height:1.04;margin-bottom:24px}
-.overview p{max-width:45ch;font-size:clamp(17px,1.52vw,20px)}
-.overview .study-heading{margin:31px 0 14px;font-size:16px;color:var(--muted)}
-.study-index,.sources ol{list-style:none;padding:0;margin:0}
-.study-index li{border-top:1px solid var(--rule)}
-.study-index li:last-child{border-bottom:1px solid var(--rule)}
-.study-index a{display:flex;gap:18px;align-items:center;padding:11px 1px;color:var(--ink)}
-.study-index span,.sources li:before{font:500 14px var(--mono);color:var(--rust)}
-.study-index svg{margin-left:auto;color:var(--rust)}
-.study-index a:hover{color:var(--rust)}
-.projection{--signal:#126762;padding-top:3px}
-.figure-title,.readings,.rotation{display:flex;gap:8px;align-items:center;justify-content:space-between}
-.figure-title{padding:0 0 14px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
-.figure-title strong{font-weight:560}
-.figure-title span,.readings,.rotation{font:13px/1.5 var(--mono)}
-.figure-title span{color:var(--muted)}
-.plots{display:grid;grid-template-columns:1fr 1fr;padding:20px 0 14px}
-.plots h2{color:var(--signal);font-size:16px;font-weight:570;text-align:center;letter-spacing:0;margin-bottom:9px}
-.plots>div+div h2{color:var(--rust)}
-.plots svg{display:block;width:100%;height:auto}
-.plots .mesh,.plots .frame-line,.sample-line{fill:none;stroke-width:1;stroke:var(--grid)}
-.space-chart .mesh{stroke:var(--rule);stroke-opacity:.72}
-.plots .frame-line{stroke:var(--muted);stroke-width:1.15}
-.plots .sample-line{stroke:var(--rust);stroke-dasharray:4 4;stroke-width:1.2}
-.plots .curve{stroke-width:2.9;stroke-linecap:round}
-.plots .space-chart .curve{stroke:var(--signal)}
-.plots .axis-label{fill:var(--muted);font:14px var(--mono)}
-.plots .marker{fill:var(--rust);stroke:var(--paper);stroke-width:2}
-.readings{border-top:1px solid var(--rule);flex-wrap:wrap;padding-top:14px}
-#angle-value,#proj-value{font-weight:600;color:var(--rust)}
-.rotation{gap:16px;min-height:44px}
-.rotation input{display:block;flex:1;min-width:0;cursor:pointer;margin:0;height:40px;accent-color:var(--rust)}
-.projection figcaption{font:15px/1.48 Plex,Arial,sans-serif;display:block;padding-top:13px;margin-top:3px;text-wrap:pretty}
-.projection figcaption a{display:inline-block;margin-top:4px}
-.projection summary,.study summary{padding:5px 0;color:var(--rust);font-weight:520}
-.projection details{margin-top:0}
-.projection .equation{font:20px/1.3 Georgia,serif;color:var(--ink)}
-.projection details p,.study details p{margin:8px 0}
-.study,.study-proposal,.sources{border-top:1px solid var(--rule);padding:48px 0}
-.study{grid-template-columns:36% 58%}
-.study h2{font-size:clamp(28px,2.6vw,35px);margin-bottom:22px;text-wrap:balance}
-.study>div+div{padding-top:2px;max-width:67ch}
-.study>div+div>p+p{margin-top:14px}
-.study .links{margin-top:18px;gap:8px 24px}
-.mapping,.counts{border-collapse:collapse;font-size:16px;line-height:1.35;width:100%;margin:0}
-.mapping div,.counts tr{border-bottom:1px solid var(--rule)}
-.mapping div{display:flex;justify-content:space-between;gap:8px;padding:8px 0}
-.mapping dd,.counts td{font:600 14px var(--mono);color:var(--signal,var(--rust));text-align:right;margin:0}
-.counts caption{font-size:15px;color:var(--muted);text-align:left;padding-bottom:7px}
-.counts th,.counts td{padding:8px 0 8px 8px}
-.counts th{text-align:right;font-weight:550}
-.counts th:first-child{text-align:left;padding-left:0}
-.counts tbody th{font-weight:400}
-.study .note{font-size:14px;color:var(--muted);margin-top:9px}
-.study-proposal h2{text-wrap:balance;font-size:clamp(28px,2.65vw,35px)}
-.sources ol{counter-reset:paper}
-.sources li{counter-increment:paper;display:grid;grid-template-columns:44px 1fr;border-top:1px solid var(--rule);padding:19px 0}
-.sources li:before{content:counter(paper,decimal-leading-zero);padding-top:4px}
-.sources li:target{border-top-color:var(--accent)}
-.sources .paperlink{font-size:19px;line-height:1.35}
-.sources li p{margin:4px 0;color:var(--muted);font-size:15px}
-.ref-links{display:flex;gap:2px 22px;flex-wrap:wrap;font-size:15px}
-.ref-links a{padding:4px 0}
-@media(prefers-color-scheme:dark){.projection{--signal:#83d6c6}}
-@media(max-width:980px){
- .geometry-intro,.study{gap:4%}
- .geometry-intro{grid-template-columns:43% 53%;padding:41px 0}
- .study{grid-template-columns:38% 58%}
- .plots .axis-label{font-size:16px}
- .figure-title strong,.plots h2{font-size:15px}
- .readings{font-size:12px}
+/* Three-dimensional electrocardiography. */
+.p-three-dimensional-ecg .study-heading{
+  margin-top:.95em;text-indent:0;font-size:17px
 }
-@media(max-width:810px){
- .geometry-intro,.study{grid-template-columns:1fr;gap:32px}
- .overview h1{font-size:clamp(28px,9vw,54px);margin-bottom:17px}
- .overview p{max-width:58ch}
- .overview .study-heading{margin:22px 0 10px}
- .study,.study-proposal,.sources,.geometry-intro{padding:32px 0}
- .study{gap:19px}
- .study h2{margin-bottom:14px}
- .study .links{margin-top:10px}
- .sources li{grid-template-columns:33px 1fr}
- .plots .axis-label{font-size:14px}
+.p-three-dimensional-ecg .study-index{
+  list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 1.5em;font-size:16px
 }
-@media(max-width:540px){
- .study-index a{font-size:16px;gap:12px}
- .plots{grid-template-columns:1fr 1fr;gap:0;align-items:center}
- .plots .axis-label{font-size:19px}
- .plots h2{font-size:14px}
- .readings{gap:3px 6px}
- .counts,.mapping{font-size:15px}
- .study .label{letter-spacing:.045em}
- .study .links{gap:4px 16px}
- .sources li{grid-template-columns:27px 1fr}
- .sources .paperlink{font-size:17px}
- .ref-links{font-size:14px}
+.p-three-dimensional-ecg .study-index a{
+  display:inline-flex;align-items:baseline;gap:.45em;padding:5px 0
 }
-@media(max-width:440px){
- .plots{grid-template-columns:1fr;gap:16px}
- .plots svg{max-width:270px;margin:auto}
- .plots h2{font-size:16px}
- .plots .axis-label{font-size:15px}
- .readings{font-size:13px}
+.p-three-dimensional-ecg .study-index span{font-variant-numeric:tabular-nums}
+.p-three-dimensional-ecg .projection{margin:1.35em auto 0}
+.p-three-dimensional-ecg :is(.figure-title,.readings,.rotation){
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  gap:4px 12px;font-size:17px;font-variant-numeric:tabular-nums
+}
+.p-three-dimensional-ecg .figure-title strong{font-size:1.25em}
+.p-three-dimensional-ecg .plots{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+  max-width:700px;margin:1em auto .75em;break-inside:avoid
+}
+.p-three-dimensional-ecg .plots h2{
+  font-size:18px;font-weight:400;font-style:italic;text-align:center;margin:0 0 .45em
+}
+.p-three-dimensional-ecg .plots svg{display:block;width:100%;height:auto;overflow:visible}
+.p-three-dimensional-ecg .plots :is(polyline,path){fill:none;stroke:currentColor}
+.p-three-dimensional-ecg .plots .mesh{stroke-width:.7;stroke-dasharray:.75 4}
+.p-three-dimensional-ecg .plots .frame-line{stroke-width:1}
+.p-three-dimensional-ecg .plots .sample-line{stroke-width:1.1;stroke-dasharray:3 4}
+.p-three-dimensional-ecg .plots .curve{stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.p-three-dimensional-ecg .plots .axis-label{fill:currentColor;font:15px var(--roman)}
+.p-three-dimensional-ecg .plots .marker{fill:currentColor;stroke:#fff;stroke-width:1.6}
+.p-three-dimensional-ecg :is(.readings,.rotation){max-width:660px;margin:0 auto}
+.p-three-dimensional-ecg .rotation{flex-wrap:nowrap;align-items:center}
+.p-three-dimensional-ecg .rotation input{
+  flex:1;min-width:0;height:44px;margin:0;accent-color:currentColor
+}
+.p-three-dimensional-ecg .projection .links,
+.p-three-dimensional-ecg .study .links{
+  margin:.45em 0 0;justify-content:flex-start
+}
+.p-three-dimensional-ecg .projection .equation{
+  margin:.55em auto;text-align:center;font-size:1.11em
+}
+.p-three-dimensional-ecg .equation+p{ text-indent:0 }
+.p-three-dimensional-ecg .formula>a{display:inline-block;margin-top:.4em}
+
+/* Coordinate definitions and proportions reported in each study. */
+.p-three-dimensional-ecg :is(.mapping,.counts){
+  max-width:530px;width:100%;margin:1em auto 0;border-block:1.5px solid;
+  font:17px/1.35 var(--roman);font-variant-numeric:tabular-nums;break-inside:avoid
+}
+.p-three-dimensional-ecg .mapping div{
+  display:flex;justify-content:space-between;gap:12px;padding:.38em .5em
+}
+.p-three-dimensional-ecg .mapping dt{font-style:italic}
+.p-three-dimensional-ecg .mapping dd{margin:0;text-align:right}
+.p-three-dimensional-ecg .counts{border-collapse:collapse}
+.p-three-dimensional-ecg .counts caption{margin-bottom:.45em;text-align:center;text-wrap:balance}
+.p-three-dimensional-ecg .counts thead{border-bottom:1px solid}
+.p-three-dimensional-ecg .counts :is(td,th){padding:.38em .5em;text-align:right;font-weight:400}
+.p-three-dimensional-ecg .counts thead th{font-style:italic}
+.p-three-dimensional-ecg .counts tr>:first-child{text-align:left}
+.p-three-dimensional-ecg .study .note{
+  max-width:530px;margin:.45em auto 0;font-size:16px;line-height:1.43;break-before:avoid
+}
+.p-three-dimensional-ecg .study>div+div{margin-top:1em}
+.p-three-dimensional-ecg .sources{margin-top:1.85em}
+.p-three-dimensional-ecg .sources .bar{
+  display:flex;justify-content:space-between;flex-wrap:wrap;align-items:baseline;
+  gap:.35em 1em;margin-bottom:.6em
+}
+.p-three-dimensional-ecg .sources h2{margin-bottom:0}
+.p-three-dimensional-ecg .sources .action{font-size:16px}
+.p-three-dimensional-ecg .sources ol{font-size:16px;line-height:1.45;padding-left:1.7em}
+.p-three-dimensional-ecg .sources li{padding-left:.2em;margin-bottom:1em;break-inside:avoid}
+.p-three-dimensional-ecg .sources li:target{outline:1px solid;outline-offset:4px}
+.p-three-dimensional-ecg .sources .ref-links{
+  display:flex;flex-wrap:wrap;gap:4px 1.25em;overflow-wrap:anywhere
+}
+@media(max-width:740px){
+  .p-three-dimensional-ecg .plots .axis-label{font-size:16px}
+  .p-three-dimensional-ecg :is(.study-index,.counts,.mapping){font-size:16px}
+  .p-three-dimensional-ecg .study-index{gap:0 1.15em}
+}
+@media(max-width:640px){
+  .p-three-dimensional-ecg .study-index{flex-direction:column;align-items:flex-start}
+  .p-three-dimensional-ecg .plots{grid-template-columns:1fr;max-width:330px;gap:1em}
+  .p-three-dimensional-ecg .plots .axis-label{font-size:15px}
+  .p-three-dimensional-ecg .counts :is(td,th){padding:.38em .28em}
+  .p-three-dimensional-ecg :is(.readings,.rotation,.figure-title){font-size:16px}
+  .p-three-dimensional-ecg .readings{row-gap:0}
+  .p-three-dimensional-ecg .study .note,.p-three-dimensional-ecg .sources ol{font-size:15px}
+}
+@media(max-width:380px){
+  .p-three-dimensional-ecg :is(.counts,.mapping){font-size:15px}
+  .p-three-dimensional-ecg .figure-title strong{font-size:18px}
+}
+@media(forced-colors:active){
+  .p-three-dimensional-ecg .plots .marker{fill:CanvasText;stroke:Canvas}
 }
 @media print{
- .geometry-intro,.study{display:block;padding:12pt 0}
- .overview h1{font-size:20pt}
- .overview p,.counts,.mapping,.projection figcaption,.sources li p,.sources .paperlink{font-size:10pt}
- .projection,.study,.sources li{break-inside:avoid}
- .study>div+div{padding-top:14pt}
- .plots{display:grid;grid-template-columns:1fr 1fr;max-width:450pt;margin:auto}
- .plots svg{max-width:190pt}
- .overview .study-heading,.study-index,.rotation,.formula{display:none}
- .projection{margin-top:16pt}
- .sources{padding:16pt 0}
+  .p-three-dimensional-ecg :is(.rotation,.study-index,.study-heading){display:none}
+  .p-three-dimensional-ecg .plots{grid-template-columns:1fr 1fr;max-width:410pt}
+  .p-three-dimensional-ecg :is(.counts,.mapping,.sources ol,.readings,.figure-title,.study .note){font-size:10pt}
+  .p-three-dimensional-ecg .plots h2{font-size:11pt}
 }

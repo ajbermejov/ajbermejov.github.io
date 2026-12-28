@@ -2,6 +2,7 @@
 
 - [Forward ECG modeling and cardiac model comparison](https://ajbermejov.github.io/forward-ecg-modeling.html)
 - [Three-dimensional electrocardiography](https://ajbermejov.github.io/three-dimensional-ecg.html)
+- [ECG delineation from leads V1 and V6](https://ajbermejov.github.io/ecg-waveform-delineation.html)
 - [3D ECG reconstruction and cardiac modeling](https://ajbermejov.github.io/research.html)
 - [Publications, data, and code](https://ajbermejov.github.io/publications.html)
 - [MULE-M and 12-lead ECG simulation](https://ajbermejov.github.io/software.html)
