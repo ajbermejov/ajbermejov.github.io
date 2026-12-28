@@ -1,0 +1,17 @@
+.topics-plate{margin-top:1.55em}
+#research-topics{break-inside:avoid}
+#research-topics h2{margin-bottom:.4em}
+#research-topics ol{padding-left:1.35em}
+#research-topics li{padding-left:.15em}
+#research-topics a{display:block;width:fit-content;padding:.55em 0;line-height:1.38;text-wrap:balance}
+@media screen and (min-width:800px){
+ .topics-plate{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:25px;align-items:center;margin-top:1em}
+ .topics-plate .plate{margin:0}
+ .topics-plate .plate figcaption{font-size:15px}
+ #research-topics{padding-bottom:2em}
+ #research-topics a{font-size:18px;padding:.56em 0}
+}
+@media screen and (max-width:440px){
+ #research-topics ol{font-size:16px}
+ #research-topics a{padding:.7em 0}
+}
