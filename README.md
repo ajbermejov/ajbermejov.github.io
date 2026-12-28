@@ -1,5 +1,6 @@
 # [Computational electrocardiology](https://ajbermejov.github.io/)
 
+- [Three-dimensional electrocardiography](https://ajbermejov.github.io/three-dimensional-ecg.html)
 - [3D ECG reconstruction and cardiac modeling](https://ajbermejov.github.io/research.html)
 - [Publications, data, and code](https://ajbermejov.github.io/publications.html)
 - [MULE-M and 12-lead ECG simulation](https://ajbermejov.github.io/software.html)
